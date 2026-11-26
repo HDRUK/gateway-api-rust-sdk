@@ -5,8 +5,10 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_project_grant**](ProjectGrantApi.md#create_project_grant) | **POST** /api/v1/project_grants | ProjectGrantController@store
+[**delete_project_grant**](ProjectGrantApi.md#delete_project_grant) | **DELETE** /api/v1/project_grants/{id} | ProjectGrantController@destroy
 [**fetch_all_project_grants**](ProjectGrantApi.md#fetch_all_project_grants) | **GET** /api/v1/project_grants | ProjectGrantController@index
 [**fetch_project_grant**](ProjectGrantApi.md#fetch_project_grant) | **GET** /api/v1/project_grants/{id} | ProjectGrantController@show
+[**update_project_grant**](ProjectGrantApi.md#update_project_grant) | **PUT** /api/v1/project_grants/{id} | ProjectGrantController@update
 
 
 
@@ -24,6 +26,36 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**models::CreateProjectGrant201Response**](create_project_grant_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_project_grant
+
+> models::DeleteApplications200Response delete_project_grant(id)
+ProjectGrantController@destroy
+
+Soft delete a project grant and its versions
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** |  | [required] |
+
+### Return type
+
+[**models::DeleteApplications200Response**](delete_applications_200_response.md)
 
 ### Authorization
 
@@ -94,6 +126,36 @@ Name | Type | Description  | Required | Notes
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_project_grant
+
+> models::CreateCancerTypeFilter201Response update_project_grant(id)
+ProjectGrantController@update
+
+Replace project grant fields and create a new version
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** |  | [required] |
+
+### Return type
+
+[**models::CreateCancerTypeFilter201Response**](createCancerTypeFilter_201_response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 

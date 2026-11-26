@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 ## create_widget
 
-> models::CreateWidget201Response create_widget(team_id, create_widget_request)
+> models::CreateCancerTypeFilter201Response create_widget(team_id, create_widget_request)
 Create a new widget
 
 Creates a new widget for a given team
@@ -33,7 +33,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CreateWidget201Response**](create_widget_201_response.md)
+[**models::CreateCancerTypeFilter201Response**](createCancerTypeFilter_201_response.md)
 
 ### Authorization
 

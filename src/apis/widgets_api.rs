@@ -92,7 +92,7 @@ pub enum WidgetAnalyticsError {
 
 
 /// Creates a new widget for a given team
-pub async fn create_widget(configuration: &configuration::Configuration, team_id: i32, create_widget_request: models::CreateWidgetRequest) -> Result<models::CreateWidget201Response, Error<CreateWidgetError>> {
+pub async fn create_widget(configuration: &configuration::Configuration, team_id: i32, create_widget_request: models::CreateWidgetRequest) -> Result<models::CreateCancerTypeFilter201Response, Error<CreateWidgetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_body_create_widget_request = create_widget_request;
@@ -123,8 +123,8 @@ pub async fn create_widget(configuration: &configuration::Configuration, team_id
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateWidget201Response`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateWidget201Response`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`")))),
         }
     } else {
         let content = resp.text().await?;

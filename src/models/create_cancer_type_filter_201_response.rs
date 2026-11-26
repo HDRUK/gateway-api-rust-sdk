@@ -12,16 +12,16 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct CreateWidget201Response {
+pub struct CreateCancerTypeFilter201Response {
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<serde_json::Value>,
 }
 
-impl CreateWidget201Response {
-    pub fn new() -> CreateWidget201Response {
-        CreateWidget201Response {
+impl CreateCancerTypeFilter201Response {
+    pub fn new() -> CreateCancerTypeFilter201Response {
+        CreateCancerTypeFilter201Response {
             message: None,
             data: None,
         }

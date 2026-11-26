@@ -15,6 +15,24 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
+/// struct for typed errors of method [`create_cancer_type_filter`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateCancerTypeFilterError {
+    Status400(),
+    Status401(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_cancer_type_filter`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteCancerTypeFilterError {
+    Status401(),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_cancer_type_filter`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -30,13 +48,104 @@ pub enum GetCancerTypeFiltersError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_cancer_type_filter`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateCancerTypeFilterError {
+    Status400(),
+    Status401(),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+
+/// Creates a cancer type filter. The level is derived from the parent.
+pub async fn create_cancer_type_filter(configuration: &configuration::Configuration, create_cancer_type_filter_request: models::CreateCancerTypeFilterRequest) -> Result<models::CreateCancerTypeFilter201Response, Error<CreateCancerTypeFilterError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_cancer_type_filter_request = create_cancer_type_filter_request;
+
+    let uri_str = format!("{}/api/v1/cancer_type_filters", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_create_cancer_type_filter_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateCancerTypeFilterError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Deletes the filter and all of its descendants.
+pub async fn delete_cancer_type_filter(configuration: &configuration::Configuration, filter_id: &str) -> Result<models::DeleteApplications200Response, Error<DeleteCancerTypeFilterError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_filter_id = filter_id;
+
+    let uri_str = format!("{}/api/v1/cancer_type_filters/{filter_id}", configuration.base_path, filter_id=crate::apis::urlencode(p_path_filter_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeleteApplications200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeleteApplications200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeleteCancerTypeFilterError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
 
 /// Returns a single cancer type filter with its children by filter_id
 pub async fn get_cancer_type_filter(configuration: &configuration::Configuration, filter_id: &str) -> Result<models::GetCancerTypeFilter200Response, Error<GetCancerTypeFilterError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_filter_id = filter_id;
 
-    let uri_str = format!("{}/api/v1/cancer-type-filters/{filter_id}", configuration.base_path, filter_id=crate::apis::urlencode(p_path_filter_id));
+    let uri_str = format!("{}/api/v1/cancer_type_filters/{filter_id}", configuration.base_path, filter_id=crate::apis::urlencode(p_path_filter_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -77,7 +186,7 @@ pub async fn get_cancer_type_filters(configuration: &configuration::Configuratio
     let p_query_parent_id = parent_id;
     let p_query_level = level;
 
-    let uri_str = format!("{}/api/v1/cancer-type-filters", configuration.base_path);
+    let uri_str = format!("{}/api/v1/cancer_type_filters", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_parent_id {
@@ -114,6 +223,48 @@ pub async fn get_cancer_type_filters(configuration: &configuration::Configuratio
     } else {
         let content = resp.text().await?;
         let entity: Option<GetCancerTypeFiltersError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+pub async fn update_cancer_type_filter(configuration: &configuration::Configuration, filter_id: &str, update_cancer_type_filter_request: models::UpdateCancerTypeFilterRequest) -> Result<models::CreateCancerTypeFilter201Response, Error<UpdateCancerTypeFilterError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_filter_id = filter_id;
+    let p_body_update_cancer_type_filter_request = update_cancer_type_filter_request;
+
+    let uri_str = format!("{}/api/v1/cancer_type_filters/{filter_id}", configuration.base_path, filter_id=crate::apis::urlencode(p_path_filter_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_update_cancer_type_filter_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateCancerTypeFilter201Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateCancerTypeFilterError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
